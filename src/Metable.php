@@ -84,7 +84,7 @@ trait Metable
      *
      * @return void
      */
-    public function setManyMeta(array $metaDictionary): void
+    public function setManyMeta(array $metaDictionary, $triggerObservers = true): void
     {
         if (empty($metaDictionary)) {
             return;
@@ -93,7 +93,7 @@ trait Metable
         $builder = $this->meta()->getBaseQuery();
         $needReload = $this->relationLoaded('meta');
 
-        if (method_exists($builder, 'upsert')) {
+        if (method_exists($builder, 'upsert') && !$triggerObservers) {
             // use upsert if available to store all data in a single query
             // requires Laravel >8.0
             $metaModels = new Collection();
